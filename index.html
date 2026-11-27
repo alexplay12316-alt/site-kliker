@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>✨ КЛИКЕР 2.2 · НЕОНОВЫЙ КОСМОС ✨</title>
     <style>
         * {
@@ -19,7 +19,7 @@
             align-items: center;
             font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
             margin: 0;
-            padding: 16px;
+            padding: 20px;
             position: relative;
             overflow-x: hidden;
         }
@@ -60,21 +60,23 @@
             50% { opacity: 0.7; transform: scale(1.15); }
         }
 
+        /* Основной контейнер (ПК версия) */
         .game-container {
             max-width: 750px;
             width: 100%;
-            background: rgba(5, 10, 25, 0.55);
+            background: rgba(5, 10, 25, 0.65);
             backdrop-filter: blur(25px);
-            border-radius: 72px;
-            border: 1px solid rgba(0, 255, 255, 0.5);
-            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), 0 0 50px rgba(0, 255, 255, 0.3);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 60px;
+            border: 1px solid rgba(0, 255, 255, 0.4);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 50px rgba(0, 255, 255, 0.2);
             overflow: hidden;
             opacity: 0;
             visibility: hidden;
             transition: opacity 0.6s, visibility 0.6s, box-shadow 0.3s;
         }
         .game-container:hover {
-            box-shadow: 0 35px 60px rgba(0, 0, 0, 0.7), 0 0 70px rgba(0, 255, 255, 0.5);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.8), 0 0 70px rgba(0, 255, 255, 0.4);
         }
 
         .pages-container {
@@ -83,7 +85,7 @@
             will-change: transform;
         }
 
-        .page { flex: 0 0 100%; padding: 22px 18px 28px; }
+        .page { flex: 0 0 100%; padding: 24px 26px 30px; }
 
         /* --- ОКНО ОБНОВЛЕНИЯ 2.2 --- */
         .update-overlay {
@@ -91,6 +93,7 @@
             top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(2, 2, 10, 0.85);
             backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             z-index: 3000;
             display: flex;
             justify-content: center;
@@ -101,45 +104,31 @@
         .update-overlay.show { opacity: 1; visibility: visible; }
         
         .update-card {
-            max-width: 420px; width: 90%;
+            max-width: 440px; width: 90%;
             background: linear-gradient(145deg, #121232, #050515);
             border-radius: 50px;
             padding: 36px 30px;
             text-align: center;
             border: 2px solid #ff44aa;
-            box-shadow: 0 0 50px rgba(255, 68, 170, 0.4), inset 0 0 30px rgba(255, 68, 170, 0.1);
-            transform: scale(0.8) translateY(20px);
-            transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            box-shadow: 0 0 60px rgba(255, 68, 170, 0.4), inset 0 0 30px rgba(255, 68, 170, 0.1);
+            transform: scale(0.85) translateY(20px);
+            transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.2);
             position: relative;
         }
         .update-overlay.show .update-card { transform: scale(1) translateY(0); }
         
-        .update-card::before {
-            content: '';
-            position: absolute;
-            inset: -50%;
-            background: conic-gradient(from 0deg, transparent, rgba(255,68,170,0.2), transparent);
-            animation: spinUpdate 6s linear infinite;
-            z-index: -1;
-        }
-        @keyframes spinUpdate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
         .update-title {
-            font-size: 2rem; font-weight: 900;
+            font-size: 2.2rem; font-weight: 900;
             background: linear-gradient(135deg, #ff99cc, #ff44aa, #cc00ff);
             -webkit-background-clip: text; background-clip: text; color: transparent;
             margin-bottom: 10px; filter: drop-shadow(0 0 15px rgba(255,68,170,0.8));
         }
-        .update-sub { font-size: 0.9rem; color: #aaccff; margin-bottom: 25px; letter-spacing: 1px; }
+        .update-sub { font-size: 0.95rem; color: #aaccff; margin-bottom: 25px; font-weight: 600; }
         
         .update-list {
             text-align: left; background: rgba(0,0,0,0.5);
-            border-radius: 30px; padding: 18px 24px; margin: 0 0 25px;
+            border-radius: 30px; padding: 20px; margin: 0 0 25px;
             border: 1px solid rgba(0, 255, 255, 0.3); list-style: none;
-            box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.05);
         }
         .update-list li {
             margin: 12px 0; color: #ddeeff; font-size: 0.9rem;
@@ -149,7 +138,6 @@
             background: linear-gradient(135deg, #00ccff, #0066ff);
             color: white; font-size: 0.55rem; font-weight: 800;
             padding: 3px 8px; border-radius: 20px; letter-spacing: 1px;
-            box-shadow: 0 0 10px #00ccff80;
         }
         
         .update-btn {
@@ -163,184 +151,200 @@
         .update-btn:hover { transform: scale(1.03); box-shadow: 0 0 50px rgba(255, 68, 170, 0.9); }
         .update-btn:active { transform: scale(0.97); }
 
-        /* --- Анимации появления --- */
-        .stats-panel, .energy-panel, .click-area, .auto-control, .nav-buttons, .features-grid, .shop-header, .items-grid {
-            opacity: 0; transform: translateY(20px) scale(0.96);
-            animation: cosmicSlide 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.2) forwards;
-        }
-        @keyframes cosmicSlide {
-            0% { opacity: 0; transform: translateY(25px) scale(0.95); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
         /* Панель статистики */
         .stats-panel {
             background: rgba(0, 0, 0, 0.65);
-            border-radius: 120px; padding: 8px 20px; margin-bottom: 16px;
+            border-radius: 100px; padding: 10px 24px; margin-bottom: 16px;
             display: flex; justify-content: space-between; align-items: center;
             border: 1px solid rgba(255, 100, 200, 0.6);
             box-shadow: 0 0 25px rgba(255, 100, 200, 0.2);
         }
         .score-box {
             background: linear-gradient(135deg, #000000cc, #0f0a2ecc);
-            border-radius: 60px; padding: 5px 20px;
+            border-radius: 60px; padding: 6px 22px;
             display: flex; align-items: baseline; gap: 12px;
             flex: 1; justify-content: center; border: 1px solid #ff66cc60;
         }
-        .score-label { font-weight: 800; color: #ff99ff; font-size: 0.85rem; text-shadow: 0 0 8px #ff44ff; letter-spacing: 1px; }
+        .score-label { font-weight: 800; color: #ff99ff; font-size: 0.9rem; text-shadow: 0 0 8px #ff44ff; letter-spacing: 1px; }
         .score-value { 
-            font-size: 1.8rem; font-weight: 900; 
+            font-size: 2rem; font-weight: 900; 
             background: linear-gradient(135deg, #ffdd99, #ff66cc, #ffaa66); 
             background-clip: text; -webkit-background-clip: text; color: transparent; 
             filter: drop-shadow(0 0 10px rgba(255, 100, 200, 0.5));
         }
-        .multiplier-badge { background: linear-gradient(135deg, #ff44aa30, #ff88ff30); padding: 4px 18px; border-radius: 50px; border: 1px solid #ff88ff; }
-        .mult-value { font-size: 1.3rem; font-weight: 800; color: #ffbbff; text-shadow: 0 0 12px #ff44ff; }
+        .multiplier-badge { background: linear-gradient(135deg, #ff44aa30, #ff88ff30); padding: 6px 20px; border-radius: 50px; border: 1px solid #ff88ff; }
+        .mult-value { font-size: 1.4rem; font-weight: 800; color: #ffbbff; text-shadow: 0 0 12px #ff44ff; }
 
         /* Энергия */
         .energy-panel {
-            background: rgba(0, 0, 0, 0.65); border-radius: 60px; padding: 6px 14px;
-            margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+            background: rgba(0, 0, 0, 0.65); border-radius: 60px; padding: 8px 18px;
+            margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
             border: 1px solid #44ffaa80; box-shadow: 0 0 20px rgba(68, 255, 170, 0.2);
         }
-        .energy-icon { font-size: 1.5rem; filter: drop-shadow(0 0 8px #88ffaa); }
-        .energy-bar-container { flex: 1; height: 26px; background: #1a0f1a; border-radius: 40px; overflow: hidden; box-shadow: inset 0 0 10px rgba(0,0,0,0.8); }
-        .energy-bar { height: 100%; background: linear-gradient(90deg, #ffcc44, #ff6600, #ff3366); border-radius: 40px; transition: width 0.2s ease; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-weight: bold; font-size: 0.7rem; color: #fff0c0; }
-        .energy-text { font-weight: bold; color: #aaffdd; font-size: 0.75rem; }
-        .energy-timer { background: #1a2a1a; padding: 2px 10px; border-radius: 30px; font-size: 0.65rem; color: #88ffaa; }
+        .energy-icon { font-size: 1.6rem; filter: drop-shadow(0 0 8px #88ffaa); }
+        .energy-bar-container { flex: 1; height: 28px; background: #1a0f1a; border-radius: 40px; overflow: hidden; box-shadow: inset 0 0 10px rgba(0,0,0,0.8); }
+        .energy-bar { height: 100%; background: linear-gradient(90deg, #ffcc44, #ff6600, #ff3366); border-radius: 40px; transition: width 0.2s ease; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; font-weight: bold; font-size: 0.75rem; color: #fff0c0; }
+        .energy-text { font-weight: bold; color: #aaffdd; font-size: 0.85rem; }
+        .energy-timer { background: #1a2a1a; padding: 4px 12px; border-radius: 30px; font-size: 0.7rem; color: #88ffaa; }
 
-        /* Кнопка клика */
-        .click-area { display: flex; justify-content: center; margin: 12px 0 20px; }
+        /* Кнопка клика (БЕЗ РАДУГИ) */
+        .click-area { display: flex; justify-content: center; margin: 16px 0 24px; }
         .clicker-button {
-            width: 200px; height: 200px; 
+            width: 240px; height: 240px; 
             background: radial-gradient(circle at 35% 30%, #ffdd99, #ff8844);
             border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
             cursor: pointer; 
-            box-shadow: 0 25px 35px rgba(0,0,0,0.5), 0 0 40px #ffaa55, inset 0 -8px 0 #aa5511;
-            transition: 0.1s ease; animation: quantumPulse 2s infinite;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.6), 0 0 50px #ffaa55, inset 0 -10px 0 #aa5511;
+            transition: transform 0.1s ease, box-shadow 0.1s ease; 
+            animation: quantumPulse 2s infinite;
             position: relative;
         }
-        .clicker-button:hover {
-            transform: scale(1.04);
-            box-shadow: 0 28px 45px rgba(0,0,0,0.6), 0 0 80px #ffcc88, inset 0 -8px 0 #aa5511;
+        .clicker-button:hover { 
+            transform: scale(1.03); 
+            box-shadow: 0 35px 50px rgba(0,0,0,0.7), 0 0 90px #ffcc88, inset 0 -10px 0 #aa5511;
         }
-        .clicker-button:active { transform: scale(0.94); animation: none; }
+        .clicker-button:active { transform: scale(0.92); animation: none; box-shadow: 0 10px 20px rgba(0,0,0,0.5), 0 0 30px #ffaa55, inset 0 -5px 0 #aa5511; }
         @keyframes quantumPulse {
-            0% { box-shadow: 0 25px 35px rgba(0,0,0,0.5), 0 0 20px #ffaa55, inset 0 -8px 0 #aa5511; }
-            50% { box-shadow: 0 25px 35px rgba(0,0,0,0.5), 0 0 60px #ffcc88, inset 0 -8px 0 #aa5511; }
-            100% { box-shadow: 0 25px 35px rgba(0,0,0,0.5), 0 0 20px #ffaa55, inset 0 -8px 0 #aa5511; }
+            0% { box-shadow: 0 30px 40px rgba(0,0,0,0.6), 0 0 25px #ffaa55, inset 0 -10px 0 #aa5511; }
+            50% { box-shadow: 0 30px 40px rgba(0,0,0,0.6), 0 0 70px #ffcc88, inset 0 -10px 0 #aa5511; }
+            100% { box-shadow: 0 30px 40px rgba(0,0,0,0.6), 0 0 25px #ffaa55, inset 0 -10px 0 #aa5511; }
         }
         .clicker-button.disabled { opacity: 0.5; filter: grayscale(0.3); pointer-events: none; animation: none; }
-        .click-icon { font-size: 3.4rem; filter: drop-shadow(0 0 12px #ffcc99); }
-        .click-text { font-size: 1.3rem; font-weight: 900; background: linear-gradient(145deg, #fff0cc, #ffaa55); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .click-icon { font-size: 4.2rem; filter: drop-shadow(0 0 15px #ffcc99); }
+        .click-text { font-size: 1.5rem; font-weight: 900; background: linear-gradient(145deg, #fff0cc, #ffaa55); background-clip: text; -webkit-background-clip: text; color: transparent; }
 
         /* Автокликер */
         .auto-control {
-            background: rgba(0, 0, 0, 0.65); border-radius: 50px; padding: 8px 16px;
-            margin: 10px 0 18px; display: flex; align-items: center; justify-content: space-between;
+            background: rgba(0, 0, 0, 0.65); border-radius: 50px; padding: 10px 20px;
+            margin: 12px 0 20px; display: flex; align-items: center; justify-content: space-between;
             border: 1px solid #66ffcc70;
         }
-        .auto-stats-text { font-size: 0.75rem; color: #aaffdd; font-weight: 600; }
+        .auto-stats-text { font-size: 0.85rem; color: #aaffdd; font-weight: 600; }
         .toggle-auto-btn {
-            background: linear-gradient(135deg, #00aa66, #008844); border: none; padding: 6px 18px;
-            border-radius: 40px; font-weight: bold; font-size: 0.7rem; color: white; cursor: pointer; transition: 0.2s;
+            background: linear-gradient(135deg, #00aa66, #008844); border: none; padding: 8px 20px;
+            border-radius: 40px; font-weight: bold; font-size: 0.75rem; color: white; cursor: pointer; transition: 0.2s;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
         }
-        .toggle-auto-btn:hover { transform: scale(1.05); box-shadow: 0 0 15px #00ff88; }
-        .toggle-auto-btn.off { background: linear-gradient(135deg, #cc5555, #992222); }
+        .toggle-auto-btn:hover { transform: scale(1.05); box-shadow: 0 0 25px #00ff88; }
+        .toggle-auto-btn.off { background: linear-gradient(135deg, #cc5555, #992222); box-shadow: 0 0 15px rgba(255, 68, 68, 0.3); }
+        .toggle-auto-btn.off:hover { box-shadow: 0 0 25px #ff4444; }
 
         /* Кнопки навигации */
-        .nav-buttons { display: flex; gap: 14px; margin: 14px 0 18px; }
+        .nav-buttons { display: flex; gap: 16px; margin: 16px 0 20px; }
         .nav-btn {
-            flex: 1; border: none; padding: 12px; border-radius: 60px; font-weight: 800; font-size: 0.9rem;
+            flex: 1; border: none; padding: 16px; border-radius: 60px; font-weight: 800; font-size: 1rem;
             cursor: pointer; color: white; text-shadow: 0 1px 0 rgba(0,0,0,0.3); transition: 0.2s; position: relative; overflow: hidden;
         }
-        .nav-btn:hover { transform: scale(1.03); box-shadow: 0 0 25px currentColor; }
+        .nav-btn::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.4s;
+        }
+        .nav-btn:hover::before { left: 100%; }
+        .nav-btn:hover { transform: scale(1.03); box-shadow: 0 0 30px currentColor; }
         .nav-btn:active { transform: scale(0.97); }
         .nav-btn.shop { background: linear-gradient(95deg, #00ccff, #0099cc); box-shadow: 0 0 20px #00ccff; }
         .nav-btn.functions { background: linear-gradient(95deg, #44aa44, #228822); box-shadow: 0 0 20px #44ff44; }
 
         .back-btn {
-            background: rgba(42, 42, 74, 0.8); border: 1px solid #ff88ff; padding: 12px;
-            border-radius: 50px; font-weight: bold; font-size: 0.85rem; width: 100%;
-            cursor: pointer; color: #ffccff; transition: 0.2s; margin-bottom: 16px;
+            background: rgba(42, 42, 74, 0.8); border: 1px solid #ff88ff; padding: 14px;
+            border-radius: 50px; font-weight: bold; font-size: 0.9rem; width: 100%;
+            cursor: pointer; color: #ffccff; transition: 0.2s; margin-bottom: 20px;
         }
-        .back-btn:hover { background: #3a3a6a; transform: scale(1.01); box-shadow: 0 0 20px #ff88ff60; }
+        .back-btn:hover { background: #3a3a6a; transform: scale(1.01); box-shadow: 0 0 25px #ff88ff60; }
 
         /* Сетка функций */
-        .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
         .feature-card {
             background: linear-gradient(135deg, rgba(20, 20, 60, 0.8), rgba(5, 5, 25, 0.95));
-            border-radius: 34px; padding: 12px 8px; text-align: center;
+            border-radius: 30px; padding: 16px 10px; text-align: center;
             border: 1px solid rgba(100, 255, 200, 0.4); transition: 0.2s; cursor: pointer; position: relative; overflow: hidden;
         }
-        .feature-card:hover { transform: translateY(-4px) scale(1.03); border-color: #88ffcc; box-shadow: 0 0 25px rgba(100, 255, 200, 0.3); }
+        .feature-card:hover { transform: translateY(-5px) scale(1.03); border-color: #88ffcc; box-shadow: 0 10px 30px rgba(100, 255, 200, 0.3); }
         .feature-card:active { transform: scale(0.97); }
-        .feature-icon { font-size: 1.9rem; display: block; filter: drop-shadow(0 0 8px rgba(255,255,255,0.4)); }
-        .feature-name { font-size: 0.7rem; font-weight: bold; color: #ccddff; margin-top: 6px; }
-        .feature-value { font-size: 0.6rem; color: #aaffdd; margin-top: 2px; }
-        .feature-cooldown { font-size: 0.55rem; color: #ffbb77; margin-top: 4px; font-weight: bold; }
+        .feature-icon { font-size: 2.2rem; display: block; filter: drop-shadow(0 0 8px rgba(255,255,255,0.4)); }
+        .feature-name { font-size: 0.75rem; font-weight: bold; color: #ccddff; margin-top: 8px; }
+        .feature-value { font-size: 0.65rem; color: #aaffdd; margin-top: 4px; }
+        .feature-cooldown { font-size: 0.6rem; color: #ffbb77; margin-top: 6px; font-weight: bold; }
 
-        /* МАГАЗИН */
-        .shop-header { margin-bottom: 18px; }
-        .shop-title { font-size: 1.15rem; font-weight: 900; color: #ffe6ff; border-left: 5px solid #ff44ff; padding-left: 16px; text-shadow: 0 0 15px #ff44ff80; }
-        .items-grid { max-height: 480px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 6px; padding-bottom: 20px; }
-        .items-grid::-webkit-scrollbar { width: 5px; }
+        /* МАГАЗИН (Исправлен) */
+        .shop-header { margin-bottom: 16px; }
+        .shop-title { font-size: 1.3rem; font-weight: 900; color: #ffe6ff; border-left: 5px solid #ff44ff; padding-left: 16px; text-shadow: 0 0 15px #ff44ff80; }
+        
+        .items-grid { 
+            max-height: 480px; 
+            overflow-y: auto; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px; 
+            padding-right: 8px; 
+            padding-bottom: 10px; 
+        }
+        .items-grid::-webkit-scrollbar { width: 6px; }
         .items-grid::-webkit-scrollbar-track { background: #1e1a3a; border-radius: 10px; }
         .items-grid::-webkit-scrollbar-thumb { background: #00ccff; border-radius: 10px; }
 
-        /* Убрана полоска и блик при наведении */
         .shop-item {
-            background: rgba(15, 25, 45, 0.85); 
-            border-radius: 60px; 
-            padding: 12px 18px;
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-            transition: all 0.25s ease; 
+            flex-shrink: 0;
+            min-height: 75px;
+            background: rgba(15, 25, 45, 0.9); 
+            border-radius: 50px; 
+            padding: 12px 20px;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            flex-wrap: nowrap; 
+            gap: 10px;
+            transition: 0.2s; 
             border: 2px solid rgba(0, 204, 255, 0.3);
-            box-shadow: 0 0 10px rgba(0, 204, 255, 0.05), inset 0 0 10px rgba(0, 204, 255, 0.02);
-            position: relative;
-            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 204, 255, 0.05);
         }
-        .shop-item:hover {
-            transform: translateY(-2px);
+        .shop-item:hover { 
+            transform: scale(1.01) translateY(-2px); 
+            border-color: #00ccff; 
+            box-shadow: 0 5px 25px rgba(0, 204, 255, 0.3);
             background: rgba(20, 30, 55, 0.95);
-            border-color: #00ccff;
-            box-shadow: 0 5px 25px rgba(0, 204, 255, 0.4), inset 0 0 15px rgba(0, 204, 255, 0.1);
         }
         
-        .item-info { flex: 2; min-width: 140px; display: flex; flex-direction: column; gap: 4px; z-index: 2; }
+        .item-info { flex: 1; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+        .item-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .item-name { font-weight: 900; font-size: 1rem; color: #ffffff; text-shadow: 0 0 8px rgba(255,255,255,0.3); }
+        .limit-badge { background: rgba(0, 204, 255, 0.15); border: 1px solid rgba(0, 204, 255, 0.4); color: #00ccff; padding: 2px 8px; border-radius: 20px; font-size: 0.7rem; font-weight: 800; }
+        .item-desc { font-size: 0.75rem; color: #aabbee; font-weight: 600; }
         
-        .item-title-row { display: flex; align-items: center; gap: 8px; }
-        .item-name { font-weight: 900; font-size: 0.95rem; color: #ffffff; text-shadow: 0 0 8px rgba(255,255,255,0.3); }
-        .limit-badge { background: rgba(0, 204, 255, 0.15); border: 1px solid rgba(0, 204, 255, 0.4); color: #00ccff; padding: 2px 8px; border-radius: 20px; font-size: 0.65rem; font-weight: 800; }
-        
-        .item-desc { font-size: 0.7rem; color: #aabbee; font-weight: 600; letter-spacing: 0.5px; }
-        
-        .price-action { background: rgba(0,0,0,0.5); padding: 6px 14px; border-radius: 50px; display: flex; gap: 12px; align-items: center; border: 1px solid rgba(0,204,255,0.2); z-index: 2; }
-        .price { font-weight: 800; color: #ffdd99; font-size: 0.9rem; text-shadow: 0 0 8px rgba(255,200,100,0.4); display: flex; align-items: center; gap: 4px;}
+        .price-action { 
+            background: rgba(0,0,0,0.6); 
+            padding: 6px 14px; 
+            border-radius: 40px; 
+            display: flex; 
+            gap: 12px; 
+            align-items: center; 
+            border: 1px solid rgba(0,204,255,0.2); 
+            flex-shrink: 0; 
+        }
+        .price { font-weight: 800; color: #ffdd99; font-size: 1rem; text-shadow: 0 0 8px rgba(255,200,100,0.4); display: flex; align-items: center; gap: 4px; }
         .buy-btn { 
-            background: linear-gradient(135deg, #00ccff, #0099cc); border: none; padding: 8px 16px; 
-            border-radius: 40px; font-weight: 900; font-size: 0.75rem; cursor: pointer; color: white;
-            transition: 0.2s; box-shadow: 0 0 15px rgba(0, 204, 255, 0.4);
-            text-transform: uppercase; letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #00ccff, #0099cc); border: none; padding: 10px 20px; 
+            border-radius: 40px; font-weight: 900; font-size: 0.8rem; cursor: pointer; color: white;
+            transition: 0.2s; box-shadow: 0 0 15px rgba(0, 204, 255, 0.4); text-transform: uppercase;
         }
         .buy-btn:hover:not(:disabled) { transform: scale(1.08); background: #44ddff; box-shadow: 0 0 25px rgba(0, 204, 255, 0.8); }
         .buy-btn:disabled { opacity: 0.4; cursor: not-allowed; filter: grayscale(1); }
 
-        .reset-area { display: flex; justify-content: center; margin-top: 20px; gap: 14px; flex-wrap: wrap; }
+        .reset-area { display: flex; justify-content: center; margin-top: 24px; gap: 16px; flex-wrap: wrap; }
         .reset-btn { 
             background: rgba(31, 31, 79, 0.8); border: 1px solid #ff88aa; color: #ffddee; 
-            padding: 8px 24px; border-radius: 50px; font-weight: bold; font-size: 0.75rem; 
+            padding: 10px 28px; border-radius: 50px; font-weight: bold; font-size: 0.8rem; 
             cursor: pointer; transition: 0.2s; 
         }
         .reset-btn:hover { background: #3a3a6a; transform: scale(1.05); box-shadow: 0 0 20px #ff88aa60; }
         .prestige-btn { background: rgba(74, 42, 90, 0.8); border-color: #ff88cc; }
         .prestige-btn:hover { box-shadow: 0 0 25px #ff88cc80; }
 
-        footer { font-size: 0.6rem; text-align: center; margin-top: 22px; color: #a090c0; font-weight: 600; }
+        footer { font-size: 0.65rem; text-align: center; margin-top: 24px; color: #a090c0; font-weight: 600; }
 
         /* Всплывающее число при клике */
         .float-number { 
-            position: fixed; pointer-events: none; font-weight: 900; font-size: 1.4rem; 
+            position: fixed; pointer-events: none; font-weight: 900; font-size: 1.6rem; 
             color: #ffdd99; text-shadow: 0 0 15px #ffaa44, 0 0 30px #ff6600; 
             z-index: 4000; animation: neonPop 0.7s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
             white-space: nowrap;
@@ -351,21 +355,15 @@
             100% { opacity: 0; transform: translate(-50%, -150%) scale(1.3); } 
         }
 
-        /* Адаптация */
-        @media (min-width: 768px) {
-            .clicker-button { width: 240px; height: 240px; }
-            .click-icon { font-size: 4.2rem; }
-            .score-value { font-size: 2.2rem; }
-            .feature-icon { font-size: 2.2rem; }
-            .nav-btn { padding: 14px; font-size: 1rem; }
-        }
-        @media (max-width: 480px) {
+        /* Адаптация на случай маленького окна браузера */
+        @media (max-width: 600px) {
+            .game-container { border-radius: 30px; }
+            .page { padding: 16px 12px; }
             .clicker-button { width: 160px; height: 160px; }
             .click-icon { font-size: 2.8rem; }
             .score-value { font-size: 1.5rem; }
-            .feature-icon { font-size: 1.6rem; }
-            .nav-btn { padding: 10px; font-size: 0.75rem; }
-            .page { padding: 16px 12px 20px; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-btn { padding: 12px; font-size: 0.8rem; }
         }
     </style>
 </head>
@@ -375,10 +373,10 @@
 <div class="update-overlay" id="updateOverlay">
     <div class="update-card">
         <div class="update-title">КЛИКЕР 2.2</div>
-        <div class="update-sub">Неоновый космос | ПК + Телефон</div>
+        <div class="update-sub">Неоновый космос | PC Edition</div>
         <ul class="update-list">
             <li>✨ <span class="badge-new">NEW</span> 100+ функций и улучшений</li>
-            <li>🎯 <span class="badge-new">NEW</span> Клик +1 следует за мышью</li>
+            <li>🖱️ <span class="badge-new">NEW</span> Клик +1 следует за курсором</li>
             <li>🛒 <span class="badge-new">NEW</span> Стильный неоновый магазин</li>
             <li>💎 <span class="badge-new">NEW</span> Комбо, энергия и престиж</li>
         </ul>
@@ -412,7 +410,7 @@
                 <button class="reset-btn" id="resetGameBtn">♻️ СБРОС</button>
                 <button class="reset-btn prestige-btn" id="prestigeBtn">🌟 ПРЕСТИЖ (+5%)</button>
             </div>
-            <footer>⚡ 100+ функций | 💎 11 улучшений | 🎨 неоновый магазин</footer>
+            <footer>⚡ 100+ функций | 💎 11 улучшений | 🖥️ PC Ready</footer>
         </div>
 
         <!-- СТРАНИЦА 2: МАГАЗИН -->
@@ -480,7 +478,7 @@
         const endValue = Math.floor(newValue);
         if (startValue === endValue) return;
         if (animationQueue) cancelAnimationFrame(animationQueue);
-        const duration = 450;
+        const duration = 400;
         const startTime = performance.now();
         
         function update(currentTime) {
@@ -693,13 +691,9 @@
         if (isDouble) floatText = `🍀 ДВОЙНОЙ! +${earned}`;
         if (comboCount > 1 && !isCrit && !isDouble) floatText += ` (x${comboBonus.toFixed(2)})`;
         
-        let rect = clickerBtn.getBoundingClientRect();
-        let mouseX = e.clientX || (window.event && window.event.clientX) || (rect.left + rect.width / 2);
-        let mouseY = e.clientY || (window.event && window.event.clientY) || (rect.top + rect.height / 2);
-        if (e.touches && e.touches.length > 0) {
-            mouseX = e.touches[0].clientX;
-            mouseY = e.touches[0].clientY;
-        }
+        // Определяем координаты мыши
+        let mouseX = e.clientX || (window.event && window.event.clientX) || (clickerBtn.getBoundingClientRect().left + clickerBtn.getBoundingClientRect().width / 2);
+        let mouseY = e.clientY || (window.event && window.event.clientY) || (clickerBtn.getBoundingClientRect().top + clickerBtn.getBoundingClientRect().height / 2);
         
         showFloating(floatText, mouseX, mouseY);
         
@@ -754,7 +748,7 @@
             let priceSpan = items[i].querySelector('.price');
             let buyBtn = items[i].querySelector('.buy-btn');
             if (!maxed) { 
-                if (priceSpan) priceSpan.innerHTML = `${price} <span style="font-size:0.7rem">🍪</span>`; 
+                if (priceSpan) priceSpan.innerHTML = `${price} 🍪`; 
                 if (buyBtn) buyBtn.disabled = !canAff; 
             }
             else { 
@@ -858,8 +852,9 @@
     document.getElementById("backToClickerFromFeatures").addEventListener("click", () => switchPage(0));
     document.getElementById("resetGameBtn").addEventListener("click", resetGame);
     document.getElementById("prestigeBtn").addEventListener("click", prestige);
+    
     clickerBtn.addEventListener("click", clickHandler);
-    clickerBtn.addEventListener("touchstart", (e)=>{ e.preventDefault(); clickHandler(e); }, {passive: false});
+    
     toggleAutoBtn.addEventListener("click", toggleAuto);
     
     function init() {
